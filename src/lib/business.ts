@@ -69,10 +69,9 @@ export const launch = {
   // only when the production domain is live.
   indexable: false,
 
-  // Estimate-form submission endpoint (e.g. a Formspree form URL created for
-  // Siesta Key Junkers). Empty until supplied. While empty the form never
-  // shows a "success" state — it tells the visitor to call or email instead.
-  estimateFormEndpoint: "",
+  // Estimate-form submission endpoint (Formspree form for Siesta Key Junkers).
+  // If this is ever emptied the form refuses to submit and never shows success.
+  estimateFormEndpoint: "https://formspree.io/f/xqpbalnk",
 
   // Verified public profile URLs. None supplied — do not invent any.
   socialLinks: [] as string[],
