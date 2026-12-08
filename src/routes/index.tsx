@@ -141,7 +141,7 @@ function Index() {
 function Hero() {
   const hero = heroPhoto;
   return (
-    <section className="relative isolate overflow-hidden bg-primary">
+    <section className="relative isolate overflow-hidden bg-primary lg:flex lg:min-h-[calc(100svh-81px)] lg:items-center">
       {/* background image with overlay. The source photo is small (558px), so it
           sits under a strong dark overlay rather than being shown at full size. */}
       <div className="absolute inset-x-0 top-0 -z-10 h-[860px] lg:inset-0 lg:h-auto">
@@ -162,7 +162,7 @@ function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-primary to-transparent lg:hidden" />
       </div>
 
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-16">
         {/* Left */}
         <div className="lg:col-span-7">
           <Reveal>
