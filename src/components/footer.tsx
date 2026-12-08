@@ -138,7 +138,17 @@ export function Footer() {
           <p>
             © {year} {business.legalName}. All rights reserved.
           </p>
-          <p>Professional junk removal &amp; property cleanouts in Sarasota, FL.</p>
+          <div className="flex flex-col gap-1.5 sm:items-end">
+            <p>Professional junk removal &amp; property cleanouts in Sarasota, FL.</p>
+            <a
+              href="https://getarclo.com"
+              target="_blank"
+              rel="noopener"
+              className="transition-colors hover:text-accent"
+            >
+              Website by Arclo
+            </a>
+          </div>
         </div>
       </div>
     </footer>
