@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
 // Lightweight, reduced-motion-aware reveal-on-scroll wrapper.
 // Uses IntersectionObserver + CSS transitions (no extra deps).
@@ -41,10 +41,12 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
-  const Comp = Tag as any;
+  const Comp: ElementType = Tag;
   return (
     <Comp
-      ref={ref as any}
+      ref={(el: HTMLElement | null) => {
+        ref.current = el;
+      }}
       style={{ transitionDelay: `${delay}ms` }}
       className={[
         "transition-all duration-700 ease-out will-change-[opacity,transform]",

@@ -4,14 +4,15 @@ import { business } from "@/lib/business";
 import { photos } from "@/lib/images";
 import { seo } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
+import { RichText } from "@/components/rich-text";
 import { PageHero } from "./how-it-works";
 
 export const Route = createFileRoute("/gallery")({
   head: () =>
     seo({
-      title: "Junk Removal Trucks, Trailers & Loads | Siesta Key Junkers",
+      title: "Hauling Equipment & Loads Gallery | Siesta Key Junkers",
       description:
-        "See authentic photos of the trucks, trailers, and loads behind Siesta Key Junkers — junk removal, cleanouts, and hauling in Sarasota, FL.",
+        "Photos of Siesta Key Junkers' trucks, trailers, and loads: furniture removal, yard debris hauling, and disposal trips in Sarasota, FL.",
       path: "/gallery",
     }),
   component: Gallery,
@@ -34,8 +35,8 @@ function Gallery() {
     <div className="overflow-x-hidden">
       <PageHero
         eyebrow="Photo Gallery"
-        title="Our Trucks, Trailers & Loads"
-        text={`A look at the equipment and the kinds of loads ${business.name} hauls in Sarasota and the surrounding area. These are authentic photos from our own business.`}
+        title="Our Hauling Equipment & Loads"
+        text={`Photos from ${business.name}'s own trucks, trailers, and loads: furniture and cabinet removal, yard debris hauling, and trips to the disposal facility around Sarasota. These are photos from our own business, not stock images.`}
       />
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
@@ -65,9 +66,9 @@ function Gallery() {
             ))}
             <Reveal delay={210}>
               <div className="flex h-full min-h-[200px] flex-col items-center justify-center rounded-2xl bg-primary p-6 text-center text-primary-foreground">
-                <p className="font-display text-lg font-bold">Have a load for us?</p>
+                <p className="font-display text-lg font-bold">Have something to haul?</p>
                 <p className="mt-1.5 text-sm text-primary-foreground/80">
-                  Tell us about your project.
+                  Tell us about your junk removal or cleanout project.
                 </p>
                 <Link
                   to="/contact"
@@ -78,6 +79,9 @@ function Gallery() {
               </div>
             </Reveal>
           </div>
+          <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+            <RichText text="Loads like these come from [[furniture-appliance-removal|furniture removal]], [[yard-debris-removal|yard debris hauling]], and [[house-property-cleanouts|property cleanouts]] across Sarasota and nearby communities." />
+          </p>
         </div>
       </section>
     </div>

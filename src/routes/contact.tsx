@@ -11,7 +11,7 @@ import { PageHero } from "./how-it-works";
 export const Route = createFileRoute("/contact")({
   head: () =>
     seo({
-      title: "Free Junk Removal Estimate in Sarasota, FL | Siesta Key Junkers",
+      title: "Free Junk Removal Estimate Sarasota | Siesta Key Junkers",
       description:
         "Request a free junk removal or cleanout estimate from Siesta Key Junkers in Sarasota, FL. Call (941) 914-1729 or send your project details.",
       path: "/contact",
@@ -25,7 +25,7 @@ function Contact() {
       <PageHero
         eyebrow="Contact"
         title="Get Your Free Estimate"
-        text={`Ready to reclaim your space? Request a free estimate from ${business.name} or give us a call. We'll help you figure out the next steps — no obligation.`}
+        text={`Tell us what needs to go and where it is. Request a free estimate from ${business.name} or call us, and we'll go over pricing and scheduling — no obligation.`}
       />
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-8">

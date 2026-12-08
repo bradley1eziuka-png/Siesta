@@ -3,6 +3,7 @@ import { ArrowRight, ClipboardList, FileText, Truck } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { EstimateForm } from "@/components/estimate-form";
 import { seo } from "@/lib/seo";
+import { RichText } from "@/components/rich-text";
 
 export const Route = createFileRoute("/how-it-works")({
   head: () =>
@@ -32,7 +33,7 @@ const steps = [
     icon: Truck,
     n: "03",
     title: "We Haul It Away",
-    text: "We handle the loading and hauling so you can enjoy a cleaner, more usable space.",
+    text: "We load and haul everything away. You don't need to carry, load, or make a dump run yourself.",
   },
 ];
 
@@ -64,10 +65,16 @@ function HowItWorks() {
               </Reveal>
             ))}
           </div>
+          <Reveal className="mx-auto mt-10 max-w-3xl text-center text-base leading-relaxed text-muted-foreground">
+            <p>
+              <RichText text="Whether it's [[junk-removal|residential junk removal]], a [[garage-cleanouts|garage cleanout]], or a full [[house-property-cleanouts|property cleanout]], the process is the same. Your estimate is based on the type and amount of material, how easy it is to reach, and the scope of the project. See the [[/service-areas|communities we serve]] around Sarasota." />
+            </p>
+          </Reveal>
           <Reveal className="mt-12 rounded-2xl bg-primary p-8 text-center text-primary-foreground lg:p-12">
             <h2 className="font-display text-2xl font-bold sm:text-3xl">Ready to get started?</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-primary-foreground/85">
-              Request a free estimate today and take the first step toward a clutter-free space.
+              Call or send a few details about what needs to go, and we'll take it from there.
+              Estimates are free.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link

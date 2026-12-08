@@ -87,6 +87,11 @@ export function Footer() {
                   Gallery
                 </Link>
               </li>
+              <li>
+                <Link to="/service-areas" className={linkClass}>
+                  Service Areas
+                </Link>
+              </li>
               {hasReviews && (
                 <li>
                   <Link to="/reviews" className={linkClass}>
@@ -125,6 +130,12 @@ export function Footer() {
             <p className="mt-4 text-sm leading-relaxed text-primary-foreground/80">
               {serviceAreas.join(" · ")}
             </p>
+            <Link
+              to="/service-areas"
+              className="mt-3 inline-block text-sm font-semibold text-accent hover:underline"
+            >
+              View all service areas
+            </Link>
             <Link
               to="/contact"
               className="btn-accent mt-5 inline-flex items-center justify-center px-4 py-2.5 text-sm"

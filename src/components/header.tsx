@@ -10,6 +10,7 @@ const navItems = [
   { label: "How It Works", to: "/how-it-works" },
   { label: "About", to: "/about" },
   { label: "Gallery", to: "/gallery" },
+  { label: "Service Areas", to: "/service-areas" },
   // Hidden until verified reviews exist (src/lib/reviews.ts).
   ...(hasReviews ? [{ label: "Reviews", to: "/reviews" }] : []),
   { label: "Contact", to: "/contact" },
@@ -61,7 +62,7 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-primary-foreground/80 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground"
+              className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium xl:px-3.5 text-primary-foreground/80 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground"
               activeProps={{ className: "text-accent" }}
             >
               {item.label}
@@ -70,19 +71,20 @@ export function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1 lg:flex xl:gap-2">
           <a
             href={business.phoneHref}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:text-accent"
+            className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:text-accent xl:px-3"
           >
             <Phone className="h-4 w-4 text-accent" strokeWidth={2.4} />
-            <span>{business.phone}</span>
+            <span className="whitespace-nowrap">{business.phone}</span>
           </a>
           <Link
             to="/contact"
-            className="btn-accent inline-flex items-center justify-center px-4 py-2.5 text-sm"
+            className="btn-accent inline-flex items-center justify-center whitespace-nowrap px-4 py-2.5 text-sm"
           >
-            Get a Free Estimate
+            <span className="xl:hidden">Free Estimate</span>
+            <span className="hidden xl:inline">Get a Free Estimate</span>
           </Link>
         </div>
 
@@ -216,7 +218,7 @@ function ServicesDropdown({
     >
       <Link
         to="/services"
-        className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium text-primary-foreground/80 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground"
+        className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium xl:px-3.5 text-primary-foreground/80 transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground"
         activeProps={{ className: "text-accent" }}
         aria-haspopup="true"
         aria-expanded={open}

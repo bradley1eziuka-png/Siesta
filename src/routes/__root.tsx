@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: business.name },
       { name: "theme-color", content: "#0A0A0A" },
-      // Preview-deployment protection: noindex until `launch.indexable` is true.
+      // Site-wide noindex only while `launch.indexable` is false (see lib/business.ts).
       ...(launch.indexable ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
       { property: "og:site_name", content: business.name },
       { property: "og:type", content: "website" },
@@ -122,6 +122,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Scroll-reveal sections start transparent until JS runs; show them when JS is off. */}
+        <noscript>
+          <style>{".opacity-0{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
       </head>
       <body>
         {children}

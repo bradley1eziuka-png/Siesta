@@ -59,15 +59,16 @@ export const serviceAreas = [
  * Leave the defaults until the items are confirmed.
  */
 export const launch = {
-  // Production origin WITHOUT trailing slash, e.g. "https://www.example.com".
-  // Empty until a domain is purchased. While empty, the site does NOT emit
-  // canonical URLs, absolute og:image URLs, or LocalBusiness `url`/`image`.
-  siteUrl: "",
+  // Production origin WITHOUT trailing slash. Canonical URLs, og:url/og:image,
+  // sitemap entries and JSON-LD URLs are all built from this value. If it is
+  // ever emptied, those absolute URLs are simply omitted.
+  siteUrl: "https://www.siestakeyjunkers.com",
 
-  // Search-engine indexing. Keep `false` for any preview/staging deployment.
-  // Flip to `true` (and update public/robots.txt — see the comment there)
-  // only when the production domain is live.
-  indexable: false,
+  // Site-wide search-engine indexing. Individual pages can still opt out
+  // (see `indexable: false` on service-area pages in lib/service-areas.ts).
+  // Set to `false` to put the whole site back to noindex (and restore the
+  // Disallow-all robots.txt).
+  indexable: true,
 
   // Estimate-form submission endpoint (Formspree form for Siesta Key Junkers).
   // If this is ever emptied the form refuses to submit and never shows success.

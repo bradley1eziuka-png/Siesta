@@ -148,7 +148,12 @@ export function EstimateForm({
       ].join(" ")}
     >
       <div className="mb-5">
-        <h3 className="font-display text-xl font-bold text-foreground sm:text-2xl">{title}</h3>
+        {/* Hero form sits directly under the page H1, so it uses h2 to keep the outline in order. */}
+        {variant === "hero" ? (
+          <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">{title}</h2>
+        ) : (
+          <h3 className="font-display text-xl font-bold text-foreground sm:text-2xl">{title}</h3>
+        )}
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
       </div>
       <form

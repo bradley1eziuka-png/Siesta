@@ -9,9 +9,9 @@ import { PageHero } from "./how-it-works";
 export const Route = createFileRoute("/services/")({
   head: () =>
     seo({
-      title: "Junk Removal & Cleanout Services in Sarasota, FL | Siesta Key Junkers",
+      title: "Junk Removal & Cleanout Services Sarasota | Siesta Key Junkers",
       description:
-        "Junk removal, house and garage cleanouts, hoarding cleanouts, furniture removal, light demolition, yard debris removal, and landscaping in Sarasota, FL. Free estimates.",
+        "Junk removal, house and garage cleanouts, furniture removal, light demolition, yard debris, scrap metal, and mulch installation in Sarasota, FL.",
       path: "/services",
     }),
   component: ServicesIndex,
@@ -23,7 +23,7 @@ function ServicesIndex() {
       <PageHero
         eyebrow="What We Do"
         title="Junk Removal & Cleanout Services in Sarasota, FL"
-        text="Junk removal and property cleanouts are our specialty. We also handle light demolition, yard debris, hauling, and landscaping help — all with free estimates."
+        text="Junk removal and property cleanouts are our focus. We also handle light demolition, yard debris, scrap metal and hauling, and mulch and shell rock installation, all with free estimates."
       />
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
@@ -55,6 +55,23 @@ function ServicesIndex() {
               </Reveal>
             ))}
           </div>
+          <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+            Serving Sarasota and nearby communities.{" "}
+            <Link
+              to="/service-areas"
+              className="font-semibold text-accent-ink underline underline-offset-2 hover:no-underline"
+            >
+              See where we work
+            </Link>{" "}
+            or{" "}
+            <Link
+              to="/contact"
+              className="font-semibold text-accent-ink underline underline-offset-2 hover:no-underline"
+            >
+              request a free estimate
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </div>

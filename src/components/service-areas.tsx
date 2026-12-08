@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { serviceAreas, business } from "@/lib/business";
 import { Reveal } from "@/components/reveal";
@@ -40,7 +41,14 @@ export function ServiceAreas({ tone = "light" }: { tone?: "light" | "muted" }) {
             <a href={business.phoneHref} className="font-semibold text-accent-ink hover:underline">
               {business.phone}
             </a>{" "}
-            to confirm availability in your community.
+            to confirm availability in your community. You can also{" "}
+            <Link
+              to="/service-areas"
+              className="font-semibold text-accent-ink underline underline-offset-2 hover:no-underline"
+            >
+              see how service works in each community
+            </Link>
+            .
           </p>
         </Reveal>
       </div>

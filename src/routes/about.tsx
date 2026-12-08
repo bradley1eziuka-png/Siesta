@@ -13,14 +13,15 @@ import { business } from "@/lib/business";
 import { photos } from "@/lib/images";
 import { seo } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
+import { RichText } from "@/components/rich-text";
 import { PageHero } from "./how-it-works";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     seo({
-      title: "About Siesta Key Junkers | Local Junk Removal in Sarasota, FL",
+      title: "About Us | Owner-Operated Junk Removal | Siesta Key Junkers",
       description:
-        "Meet Cameron Hamilton, owner of Siesta Key Junkers — a locally owned and operated junk removal and cleanout business serving Sarasota, FL and nearby communities.",
+        "Meet Cameron Hamilton, owner of Siesta Key Junkers, an owner-operated junk removal and cleanout business serving Sarasota, FL and nearby communities.",
       path: "/about",
     }),
   component: About,
@@ -29,28 +30,28 @@ export const Route = createFileRoute("/about")({
 const perks = [
   {
     icon: MapPin,
-    title: "Locally Owned & Operated",
-    text: "We're based in Sarasota and take pride in serving our local community and surrounding areas.",
+    title: "Local to Sarasota",
+    text: "We're based in Sarasota and serve homeowners and property owners in the surrounding communities.",
   },
   {
     icon: BadgeDollarSign,
-    title: "Fair & Honest Pricing",
-    text: "We provide straightforward estimates so you know what to expect before the work begins.",
+    title: "Clear Communication",
+    text: "We explain the scope, pricing, and scheduling before the work begins, so you know what to expect.",
   },
   {
     icon: UserCheck,
-    title: "Owner-Operated Service",
-    text: "Work directly with a business owner who takes pride in every project and values your satisfaction.",
+    title: "Personal Accountability",
+    text: "You deal directly with the business owner, from the first call through the haul-away.",
   },
   {
     icon: ThumbsUp,
-    title: "Reliable & Professional",
-    text: "We approach every job with care, hard work, and a commitment to making the process as easy as possible.",
+    title: "Hands-On Work",
+    text: "The lifting, loading, and hauling are done by the people running the business.",
   },
   {
     icon: ClipboardCheck,
     title: "Free Estimates",
-    text: "Tell us what you need removed, and we'll help you determine the next steps with a free estimate.",
+    text: "Tell us what you need removed and we'll go over the next steps. There's no obligation.",
   },
 ];
 
@@ -61,7 +62,7 @@ function About() {
       <PageHero
         eyebrow="About Us"
         title="Local Roots. Hard Work. Reliable Service."
-        text={`${business.name} is a locally owned and operated junk removal and cleanout business serving Sarasota, Siesta Key, and the surrounding Florida communities.`}
+        text={`${business.name} is a locally owned and operated junk removal and cleanout business serving Sarasota, Siesta Key, and nearby Florida communities.`}
       />
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-8">
@@ -87,19 +88,23 @@ function About() {
             </h2>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
-                {business.name} is a locally owned and operated business founded by {business.owner}
-                , an 18-year-old entrepreneur who grew up working alongside his dad and developing a
-                passion for hands-on work.
+                {business.legalName} was founded by {business.owner}, a young local entrepreneur who
+                grew up working alongside his dad and developed a passion for hands-on work.
               </p>
               <p>
-                Today, Cameron brings that same work ethic to every junk removal, property cleanout,
-                and demolition project. With a commitment to fair pricing, reliable service, and
-                quality work, we help homeowners and property owners reclaim their spaces throughout
-                Sarasota and the surrounding communities.
+                Cameron brings that same work ethic to every job, from a single couch pickup to
+                property cleanouts and light demolition. Because the business is owner-operated, the
+                person you talk to about your project is the person accountable for it, and he's
+                involved in the work itself.
               </p>
               <p>
-                As an owner-operated business, we take pride in providing personal, dependable
-                service and making the entire process as easy and stress-free as possible.
+                Siesta Key Junkers is based in Sarasota, and serving the community we work in is a
+                big part of why Cameron started the business. We aim to explain the scope and
+                pricing clearly, show up ready to work, and make the process as simple as possible
+                for homeowners and property owners.
+              </p>
+              <p>
+                <RichText text="Learn more about our [[junk-removal|junk removal]], [[house-property-cleanouts|property cleanout]], and [[light-demolition|light demolition]] services, or see the [[/service-areas|communities we serve]]." />
               </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -126,7 +131,7 @@ function About() {
               What You Can Expect
             </span>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Why choose {business.name}
+              How we work
             </h2>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">

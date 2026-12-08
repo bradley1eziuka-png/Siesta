@@ -19,7 +19,8 @@ import { services } from "@/lib/services";
 import { photos, heroPhoto } from "@/lib/images";
 import { faqs } from "@/lib/faqs";
 import { hasReviews } from "@/lib/reviews";
-import { seo, faqJsonLd, jsonLdScript, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
+import { seo, jsonLdScript, webSiteJsonLd, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
+import { RichText } from "@/components/rich-text";
 import { EstimateForm } from "@/components/estimate-form";
 import { Reveal } from "@/components/reveal";
 import { ServiceVisual } from "@/components/service-visual";
@@ -34,7 +35,9 @@ export const Route = createFileRoute("/")({
       description: SITE_DESCRIPTION,
       path: "/",
     });
-    return { ...page, scripts: [jsonLdScript(faqJsonLd(faqs))] };
+    // FAQ content is rendered in the page HTML. No FAQPage structured data:
+    // Google no longer shows FAQ rich results for sites like this one.
+    return { ...page, scripts: [jsonLdScript(webSiteJsonLd())] };
   },
   component: Index,
 });
@@ -50,22 +53,22 @@ const trustStrip = [
   {
     icon: ClipboardCheck,
     title: "Free Estimates",
-    text: "Request a no-obligation estimate for your junk removal or cleanout project.",
+    text: "No-obligation estimates for junk removal, cleanouts, and hauling projects.",
   },
   {
     icon: BadgeDollarSign,
     title: "Fair & Honest Pricing",
-    text: "Straightforward pricing based on the scope of your project.",
+    text: "Pricing based on what you need removed and how much work it takes.",
   },
   {
     icon: MapPin,
     title: "Locally Owned & Operated",
-    text: "Proudly serving Sarasota and surrounding Florida communities.",
+    text: "Based in Sarasota and serving nearby Florida communities.",
   },
   {
     icon: UserCheck,
     title: "Owner-Operated Service",
-    text: "Direct communication and personal accountability on every project.",
+    text: "You talk directly with the owner about your project.",
   },
 ];
 
@@ -92,24 +95,24 @@ const steps = [
 
 const perks = [
   {
-    title: "Locally Owned & Operated",
-    text: "Based in Sarasota, we understand the needs of local homeowners and property owners and take pride in serving our surrounding communities.",
+    title: "A direct line to the owner",
+    text: "When you call or send a request, you're talking with Cameron Hamilton, the owner, about your specific project.",
   },
   {
-    title: "Fair & Honest Pricing",
-    text: "Our estimates are based on the scope of your project, with straightforward communication about pricing before work begins.",
+    title: "Pricing discussed up front",
+    text: "We go over the scope, price, and scheduling before any work begins, so you know what to expect.",
   },
   {
-    title: "Owner-Operated Service",
-    text: "Work directly with the business owner, ensuring personal attention, clear communication, and accountability throughout your project.",
+    title: "Hands-on hauling",
+    text: "The lifting, loading, and hauling are handled by the people running the business.",
   },
   {
-    title: "Reliable & Professional",
-    text: "We approach every removal and cleanout project with care, efficiency, and respect for your property.",
+    title: "Local to Sarasota",
+    text: "Based in Sarasota and serving Siesta Key, Bradenton, Lakewood Ranch, Venice, and nearby communities.",
   },
   {
-    title: "Free Estimates",
-    text: "Receive a no-obligation estimate based on your specific junk removal, cleanout, or hauling needs.",
+    title: "Care for your property",
+    text: "We treat your home, driveway, and belongings with respect while we work.",
   },
 ];
 
@@ -176,15 +179,15 @@ function Hero() {
               <span className="text-accent">Sarasota, FL</span>
             </h1>
             <p className="mt-3 font-display text-lg font-bold text-accent sm:text-xl">
-              Residential Junk Removal &amp; Hauling Specialists
+              Local Junk Removal. Straightforward Pricing. Dependable Service.
             </p>
           </Reveal>
           <Reveal delay={140}>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/90">
-              {business.name} provides professional junk removal, property cleanouts, garage
-              cleanouts, and light demolition throughout Sarasota, Siesta Key, and surrounding
-              communities. As a locally owned and operated business, we deliver efficient service,
-              straightforward pricing, and dependable results.
+              {business.name} provides residential junk removal, furniture and appliance hauling,
+              property cleanouts, and light demolition throughout Sarasota, Siesta Key, and nearby
+              communities. From a single bulky item to an entire property, we handle the heavy
+              lifting and hauling so you don&apos;t have to.
             </p>
           </Reveal>
           <Reveal delay={200}>
@@ -263,10 +266,7 @@ function ServicesSection() {
             Professional Junk Removal &amp; Cleanout Services in Sarasota, FL
           </h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            {business.name} provides comprehensive junk removal, residential property cleanouts,
-            hauling, and light demolition services throughout Sarasota and surrounding communities.
-            From individual furniture pickups to full property cleanouts, we offer practical
-            solutions for projects of varying sizes.
+            <RichText text="From a single couch pickup to a full property cleanout, we handle [[junk-removal|residential junk removal]], [[house-property-cleanouts|house and property cleanouts]], [[furniture-appliance-removal|furniture and appliance removal]], and [[light-demolition|light demolition]] for homeowners and property owners in Sarasota and nearby communities." />
           </p>
         </Reveal>
 
@@ -323,6 +323,17 @@ function HowItWorks() {
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             A Straightforward Junk Removal Process
           </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Estimates reflect the type and amount of material, how easy it is to reach, and the size
+            of the project.{" "}
+            <Link
+              to="/how-it-works"
+              className="font-semibold text-accent-ink underline underline-offset-2 hover:no-underline"
+            >
+              See how junk removal works
+            </Link>
+            .
+          </p>
         </Reveal>
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
@@ -357,11 +368,11 @@ function GallerySection() {
             Our Work
           </span>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Junk Removal &amp; Hauling in Action
+            Our Hauling Equipment &amp; Loads
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Explore examples of our hauling equipment, furniture removal, yard debris removal, and
-            property cleanup work throughout the Sarasota area.
+            Photos from our own trucks and trailers, including furniture and cabinet loads, yard
+            debris, and trips to the disposal facility around Sarasota.
           </p>
         </Reveal>
 
@@ -391,7 +402,7 @@ function GallerySection() {
             to="/gallery"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline"
           >
-            View Our Work <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
+            See more photos <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
           </Link>
         </Reveal>
       </div>
@@ -426,10 +437,9 @@ function WhyChooseUs() {
             <span className="whitespace-nowrap">Owner-Operated</span> Business
           </h2>
           <p className="mt-4 text-base leading-relaxed text-primary-foreground/85">
-            {business.name} combines hands-on experience, personal accountability, and a strong work
-            ethic to provide dependable junk removal and property cleanout services throughout
-            Sarasota and surrounding communities. We take pride in clear communication, fair
-            pricing, and treating every property with care.
+            {business.name} is run by its owner, who is involved in the work from the first call to
+            the final load. That means a single point of contact, clear answers about what your
+            project involves, and someone accountable for how it goes.
           </p>
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {perks.map((p) => (
@@ -518,7 +528,9 @@ function FAQSection() {
                     <span className="text-lg leading-none">+</span>
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  <RichText text={f.a} />
+                </p>
               </details>
             </Reveal>
           ))}
@@ -551,9 +563,8 @@ function FinalCTA() {
             Need Professional Junk Removal in Sarasota?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/90">
-            Contact {business.name} for dependable junk removal, property cleanouts, and hauling
-            services. Request your free estimate today to discuss your project and scheduling
-            options.
+            Tell {business.name} what needs to go. We&apos;ll go over pricing and scheduling and
+            give you a free estimate. Call us Monday through Saturday, 8:00 AM to 7:00 PM.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
@@ -588,9 +599,8 @@ function ContactSection() {
               Request Your Free Junk Removal Estimate
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Contact {business.name} to discuss your junk removal, property cleanout, or hauling
-              project. We provide free estimates, straightforward pricing, and professional service
-              throughout Sarasota and surrounding communities.
+              Send a few details about what you need removed, or call to talk it through. We serve
+              Sarasota and nearby communities, and every estimate is free.
             </p>
             <div className="mt-6 space-y-3">
               <ContactRow icon={Phone} label="Call us">
