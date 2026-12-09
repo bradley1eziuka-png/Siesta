@@ -114,7 +114,13 @@ export function webSiteJsonLd() {
 }
 
 /** Service page structured data. Provider links back to the LocalBusiness node. */
-export function serviceJsonLd(input: { name: string; description: string; path: string }) {
+export function serviceJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  /** Limit areaServed to specific communities (defaults to every listed area). */
+  areas?: string[];
+}) {
   const id = businessId();
   return {
     "@context": "https://schema.org",
@@ -126,7 +132,7 @@ export function serviceJsonLd(input: { name: string; description: string; path: 
     provider: id
       ? { "@type": "LocalBusiness", "@id": id, name: business.name }
       : { "@type": "LocalBusiness", name: business.name, telephone: business.phoneE164 },
-    areaServed: serviceAreas.map((name) => ({
+    areaServed: (input.areas ?? [...serviceAreas]).map((name) => ({
       "@type": "City",
       name: `${name}, ${business.region}`,
     })),

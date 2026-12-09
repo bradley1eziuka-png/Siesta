@@ -9,6 +9,8 @@ interface EstimateFormProps {
   title?: string;
   subtitle?: string;
   defaultWhat?: EstimateOption;
+  /** Optional city to prefill the Service Location field (editable). */
+  defaultLocation?: string;
 }
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -27,6 +29,7 @@ export function EstimateForm({
   title = "Request Your Free Estimate",
   subtitle = "Tell us about your junk removal or cleanout project, and we'll contact you to discuss your needs and provide an estimate.",
   defaultWhat,
+  defaultLocation,
 }: EstimateFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [what, setWhat] = useState<string>(defaultWhat ?? "");
@@ -223,6 +226,7 @@ export function EstimateForm({
             name="location"
             type="text"
             required
+            defaultValue={defaultLocation}
             autoComplete="address-level2"
             placeholder="City or ZIP code, e.g. Sarasota"
             className={inputClass}

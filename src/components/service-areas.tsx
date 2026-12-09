@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { serviceAreas, business } from "@/lib/business";
 import { Reveal } from "@/components/reveal";
+import { areaPageForName } from "@/lib/service-areas";
 
 export function ServiceAreas({ tone = "light" }: { tone?: "light" | "muted" }) {
   return (
@@ -26,15 +27,28 @@ export function ServiceAreas({ tone = "light" }: { tone?: "light" | "muted" }) {
         </Reveal>
         <Reveal delay={100}>
           <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2.5">
-            {serviceAreas.map((area) => (
-              <li
-                key={area}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
-              >
-                <MapPin className="h-3.5 w-3.5 text-turquoise-ink" strokeWidth={2.4} />
-                {area}
-              </li>
-            ))}
+            {serviceAreas.map((area) => {
+              const page = areaPageForName(area);
+              return (
+                <li
+                  key={area}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-turquoise-ink" strokeWidth={2.4} />
+                  {page ? (
+                    <Link
+                      to="/service-areas/$slug"
+                      params={{ slug: page.slug }}
+                      className="text-accent-ink underline underline-offset-2 hover:no-underline"
+                    >
+                      {area}
+                    </Link>
+                  ) : (
+                    area
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <p className="mx-auto mt-6 max-w-xl text-center text-sm text-muted-foreground">
             Located outside our listed service areas? Contact us at{" "}

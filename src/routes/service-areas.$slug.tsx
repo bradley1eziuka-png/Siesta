@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { business } from "@/lib/business";
 import { getAreaPage, areaPages } from "@/lib/service-areas";
 import { services } from "@/lib/services";
-import { seo, jsonLdScript, breadcrumbJsonLd } from "@/lib/seo";
+import { seo, jsonLdScript, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
 import { EstimateForm } from "@/components/estimate-form";
 import { RichText } from "@/components/rich-text";
@@ -32,6 +32,14 @@ export const Route = createFileRoute("/service-areas/$slug")({
       ...page,
       scripts: [
         jsonLdScript(
+          serviceJsonLd({
+            name: `Junk Removal in ${area.name}, ${business.region}`,
+            description: area.seoDescription,
+            path,
+            areas: [area.name],
+          }),
+        ),
+        jsonLdScript(
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Service Areas", path: "/service-areas" },
@@ -56,7 +64,7 @@ function AreaPage() {
     service: services.find((s) => s.slug === f.slug)!,
   }));
   const nearby = area.nearby
-    .map((n) => areaPages.find((a) => a.slug === n))
+    .map((n) => areaPages.find((a) => a.slug === n && a.indexable))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   return (
@@ -91,8 +99,7 @@ function AreaPage() {
               {area.h1}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85">
-              Locally owned and operated junk removal, cleanouts, and hauling. Free estimates for
-              homeowners and property owners in {area.name}.
+              {area.heroText}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -137,6 +144,24 @@ function AreaPage() {
               </div>
             </Reveal>
           ))}
+          <Reveal as="section">
+            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+                Service in {area.name} at a glance
+              </h2>
+              <ul className="mt-4 space-y-2.5">
+                {area.glance.map((g) => (
+                  <li key={g} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-turquoise-ink"
+                      strokeWidth={2.4}
+                    />
+                    <span>{g}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -144,10 +169,10 @@ function AreaPage() {
         <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
           <Reveal className="text-center">
             <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-              Services often requested in {area.name}
+              Available services in {area.name}
             </h2>
           </Reveal>
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {focus.map((f) => (
               <Link
                 key={f.slug}
@@ -208,7 +233,7 @@ function AreaPage() {
             </p>
           </Reveal>
           <Reveal delay={120} className="mt-8">
-            <EstimateForm key={area.slug} />
+            <EstimateForm key={area.slug} defaultLocation={area.name} />
           </Reveal>
           <p className="mt-8 text-center text-sm text-muted-foreground">
             Also serving{" "}
@@ -224,7 +249,14 @@ function AreaPage() {
                 </Link>
               </span>
             ))}
-            . See all{" "}
+            . Questions first?{" "}
+            <Link
+              to="/contact"
+              className="font-semibold text-accent-ink underline underline-offset-2 hover:no-underline"
+            >
+              Contact us
+            </Link>
+            , or see all{" "}
             <Link
               to="/service-areas"
               className="font-semibold text-accent-ink underline underline-offset-2 hover:no-underline"
