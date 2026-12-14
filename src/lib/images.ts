@@ -1,8 +1,9 @@
 // Centralized image map. All photos are authentic Siesta Key Junkers photos
-// (from the business's Google Business Profile), optimized to WebP and served
-// from /public/images. Source resolution is small (≤ 680px), so images are
-// never displayed much larger than ~1.5–2× their natural size except for the
-// darkened hero background.
+// (from the business's Google Business Profile), served as WebP from
+// /public/images with 480w/800w variants for srcset. License plates and
+// third-party branding were removed (blurred/cropped) before publishing.
+// Alt text and captions describe only what is visible; none claims a project
+// location.
 //
 // Do NOT present these as completed hoarding/demolition/landscaping projects —
 // the alt text and captions below describe only what each photo actually shows.
@@ -11,6 +12,8 @@ import type { ServiceSlug } from "./service-slugs";
 
 export interface Photo {
   src: string;
+  /** Responsive candidates (`url Ww, ...`); pair with a `sizes` attribute. */
+  srcSet?: string;
   alt: string;
   width: number;
   height: number;
@@ -19,63 +22,87 @@ export interface Photo {
 
 const dir = "/images";
 
+/** Builds a Photo whose responsive variants are `<name>-480.webp` / `<name>-800.webp`. */
+function photo(
+  name: string,
+  width: number,
+  height: number,
+  alt: string,
+  caption: string,
+  variants: number[] = [480, 800],
+): Photo {
+  const srcSet = [
+    ...variants.map((w) => `${dir}/${name}-${w}.webp ${w}w`),
+    `${dir}/${name}.webp ${width}w`,
+  ].join(", ");
+  return { src: `${dir}/${name}.webp`, srcSet, alt, width, height, caption };
+}
+
 export const photos = {
-  loadedTrailerSunset: {
-    src: `${dir}/loaded-utility-trailer-cabinets-furniture-sunset.webp`,
-    alt: "Pickup truck and utility trailer loaded with cabinets and furniture in a residential driveway at sunset",
-    width: 558,
-    height: 510,
-    caption: "Furniture and cabinet removal",
-  },
-  brandedTrailerStreet: {
-    src: `${dir}/branded-hauling-trailer-palm-trees-street.webp`,
-    alt: "Siesta Key Junkers black hauling trailer attached to a pickup truck on a Florida street lined with palm trees",
-    width: 309,
-    height: 510,
-    caption: "Siesta Key Junkers hauling equipment",
-  },
-  brandedTrailerCloseUp: {
-    src: `${dir}/branded-hauling-trailer-close-up.webp`,
-    alt: "Close-up of the Siesta Key Junkers branded hauling trailer parked beside buildings in an urban Florida setting",
-    width: 302,
-    height: 510,
-    caption: "Siesta Key Junkers hauling trailer, close-up",
-  },
-  salonChairsPickup: {
-    src: `${dir}/pickup-truck-loaded-salon-chairs.webp`,
-    alt: "Pickup truck bed loaded with salon chairs and furniture",
-    width: 401,
-    height: 510,
-    caption: "Salon furniture removal",
-  },
-  dumpTrailer: {
-    src: `${dir}/raised-dump-trailer-disposal-facility.webp`,
-    alt: "Dump trailer raised at a material disposal facility",
-    width: 381,
-    height: 510,
-    caption: "Dump trailer at a disposal facility",
-  },
-  debrisPile: {
-    src: `${dir}/cardboard-drywall-debris-pile.webp`,
-    alt: "Pile of cardboard, drywall, and miscellaneous debris under a covered facility",
-    width: 332,
-    height: 510,
-    caption: "Cardboard and drywall debris at a disposal facility",
-  },
-  yardDebrisTrailer: {
-    src: `${dir}/trailer-loaded-branches-yard-debris.webp`,
-    alt: "Pickup truck and utility trailer loaded with branches, vegetation, and miscellaneous yard debris",
-    width: 385,
-    height: 510,
-    caption: "Brush and yard debris hauling",
-  },
+  loadedTrailerSunset: photo(
+    "trailer-loaded-cabinets-furniture-sunset",
+    1448,
+    1086,
+    "Pickup truck and utility trailer loaded with cabinets and furniture in a residential driveway at sunset",
+    "Furniture and cabinet removal",
+  ),
+  appliancesTrailer: photo(
+    "appliances-loaded-on-trailer-apartment-garage",
+    1034,
+    1425,
+    "Utility trailer loaded with washers and dryers outside an apartment building garage",
+    "Appliance removal",
+  ),
+  salonChairsPickup: photo(
+    "pickup-bed-loaded-salon-chairs",
+    1170,
+    1488,
+    "Cream salon chairs with chrome bases loaded in the bed of a pickup truck behind a commercial building",
+    "Salon furniture removal",
+  ),
+  salonChairsInterior: photo(
+    "salon-chairs-commercial-space",
+    1170,
+    824,
+    "Row of cream salon chairs lined up along the wall of a tiled commercial space",
+    "Commercial furniture removal",
+  ),
+  palmDebrisTrailer: photo(
+    "palm-debris-trailer-coastal-street",
+    1170,
+    759,
+    "Pickup truck and trailer piled with palm fronds and yard debris beside a mini excavator on a coastal street",
+    "Palm and yard debris hauling",
+  ),
+  mixedYardWaste: photo(
+    "mixed-yard-waste-junk-trailer-parking-lot",
+    1031,
+    1546,
+    "Pickup truck pulling a mesh trailer filled with palm fronds, yard tools and household junk in a parking lot",
+    "Mixed junk and yard waste load",
+  ),
+  metalPanelsTrailer: photo(
+    "trailer-loaded-metal-panels-debris",
+    946,
+    766,
+    "Trailer hauling damaged metal panels and building debris beside a shed",
+    "Metal and building debris hauling",
+  ),
+  drywallDebris: photo(
+    "drywall-cardboard-debris-disposal-facility",
+    1042,
+    1600,
+    "Stacks of drywall sheets and cardboard piled under a covered disposal facility",
+    "Drywall and cardboard at a disposal facility",
+  ),
 } satisfies Record<string, Photo>;
 
-// Hero-only asset: the higher-resolution (1448x1086) version of the sunset
-// trailer photo supplied by the owner, encoded to WebP at native size (no
-// upscaling). Card/gallery uses keep the original 558x510 photo above.
+// Hero: the full-resolution (1448x1086) sunset trailer photo, served as-is.
+// `srcSet` offers a 1200w file for phones (the hero is shown under a dark overlay
+// and is cover-cropped), and the full 1448w file everywhere else.
 export const heroPhoto = {
-  src: `${dir}/loaded-utility-trailer-cabinets-furniture-sunset-hero.webp`,
+  src: photos.loadedTrailerSunset.src,
+  srcSet: `${dir}/trailer-loaded-cabinets-furniture-sunset-1200.webp 1200w, ${dir}/trailer-loaded-cabinets-furniture-sunset.webp 1448w`,
   alt: photos.loadedTrailerSunset.alt,
   width: 1448,
   height: 1086,
@@ -84,6 +111,7 @@ export const heroPhoto = {
 export const brand = {
   logo: {
     src: `${dir}/siesta-key-junkers-logo.webp`,
+    srcSet: `${dir}/siesta-key-junkers-logo-320.webp 320w, ${dir}/siesta-key-junkers-logo-480.webp 480w, ${dir}/siesta-key-junkers-logo.webp 720w`,
     alt: "Siesta Key Junkers — junk removal, landscaping, small demolition",
     width: 720,
     height: 265,
@@ -99,10 +127,14 @@ export const brand = {
 export const servicePhotos: Partial<Record<ServiceSlug, { photo: Photo; position: string }>> = {
   "junk-removal": { photo: photos.loadedTrailerSunset, position: "object-center" },
   "house-property-cleanouts": {
-    photo: photos.brandedTrailerStreet,
-    position: "object-[50%_70%]",
+    photo: photos.mixedYardWaste,
+    position: "object-[50%_62%]",
   },
-  "furniture-appliance-removal": { photo: photos.salonChairsPickup, position: "object-[50%_60%]" },
-  "yard-debris-removal": { photo: photos.yardDebrisTrailer, position: "object-[50%_70%]" },
-  "scrap-metal-hauling": { photo: photos.dumpTrailer, position: "object-[50%_60%]" },
+  "furniture-appliance-removal": {
+    photo: photos.appliancesTrailer,
+    position: "object-[50%_62%]",
+  },
+  "light-demolition": { photo: photos.drywallDebris, position: "object-[50%_62%]" },
+  "yard-debris-removal": { photo: photos.palmDebrisTrailer, position: "object-center" },
+  "scrap-metal-hauling": { photo: photos.metalPanelsTrailer, position: "object-[50%_60%]" },
 };

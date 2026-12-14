@@ -16,6 +16,7 @@
 // there is intentionally no /service-areas/sarasota page.
 
 import type { ServiceSlug } from "./service-slugs";
+import { photos } from "./images";
 
 export interface AreaPage {
   slug: string;
@@ -39,6 +40,8 @@ export interface AreaPage {
   faqs: { q: string; a: string }[];
   /** Neighboring pages to cross-link. */
   nearby: string[];
+  /** Generic business photo (never presented as a project in this community). */
+  photo: keyof typeof photos;
   indexable: boolean;
 }
 
@@ -107,6 +110,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["longboat-key", "venice", "osprey"],
+    photo: "appliancesTrailer",
     indexable: true,
   },
   {
@@ -173,6 +177,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["lakewood-ranch", "longboat-key", "osprey"],
+    photo: "mixedYardWaste",
     indexable: true,
   },
   {
@@ -245,6 +250,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["bradenton", "osprey", "venice"],
+    photo: "loadedTrailerSunset",
     indexable: true,
   },
   {
@@ -317,6 +323,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["nokomis", "osprey", "north-port"],
+    photo: "drywallDebris",
     indexable: true,
   },
   {
@@ -389,6 +396,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["nokomis", "venice", "siesta-key"],
+    photo: "palmDebrisTrailer",
     indexable: true,
   },
   {
@@ -461,6 +469,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["venice", "nokomis", "osprey"],
+    photo: "metalPanelsTrailer",
     indexable: true,
   },
   {
@@ -533,6 +542,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["osprey", "venice", "north-port"],
+    photo: "salonChairsInterior",
     indexable: true,
   },
   {
@@ -605,6 +615,7 @@ export const areaPages: AreaPage[] = [
       },
     ],
     nearby: ["siesta-key", "bradenton", "lakewood-ranch"],
+    photo: "salonChairsPickup",
     indexable: true,
   },
 ];

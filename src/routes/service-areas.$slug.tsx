@@ -7,6 +7,8 @@ import { seo, jsonLdScript, breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
 import { EstimateForm } from "@/components/estimate-form";
 import { RichText } from "@/components/rich-text";
+import { PhotoImg } from "@/components/photo-img";
+import { photos } from "@/lib/images";
 
 export const Route = createFileRoute("/service-areas/$slug")({
   loader: ({ params }) => {
@@ -59,6 +61,7 @@ function AreaPage() {
     notFound();
     return null;
   }
+  const photo = photos[area.photo];
   const focus = area.focusServices.map((f) => ({
     ...f,
     service: services.find((s) => s.slug === f.slug)!,
@@ -129,6 +132,23 @@ function AreaPage() {
                 </p>
               ))}
             </div>
+          </Reveal>
+          <Reveal>
+            <figure
+              className={[
+                "mx-auto overflow-hidden rounded-2xl border border-border bg-card shadow-[0_10px_40px_-24px_rgba(0,0,0,0.25)]",
+                photo.height > photo.width ? "max-w-xs sm:max-w-sm" : "",
+              ].join(" ")}
+            >
+              <PhotoImg
+                photo={photo}
+                sizes="(min-width: 640px) 384px, 90vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="px-4 py-3 font-display text-xs font-bold text-foreground sm:text-sm">
+                {photo.caption}
+              </figcaption>
+            </figure>
           </Reveal>
           {area.sections.map((sec) => (
             <Reveal key={sec.heading} as="section">

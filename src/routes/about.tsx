@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { business } from "@/lib/business";
 import { photos } from "@/lib/images";
+import { PhotoImg } from "@/components/photo-img";
 import { seo } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
 import { RichText } from "@/components/rich-text";
@@ -56,7 +57,7 @@ const perks = [
 ];
 
 function About() {
-  const img = photos.brandedTrailerCloseUp;
+  const img = photos.salonChairsPickup;
   return (
     <div className="overflow-x-hidden">
       <PageHero
@@ -68,14 +69,10 @@ function About() {
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-4 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <Reveal>
             <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-border shadow-[0_24px_60px_-30px_rgba(0,0,0,0.4)]">
-              <img
-                src={img.src}
-                alt={img.alt}
-                width={img.width}
-                height={img.height}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full object-cover object-[50%_65%]"
+              <PhotoImg
+                photo={img}
+                sizes="(min-width: 1024px) 448px, 90vw"
+                className="aspect-[4/5] w-full object-cover object-[50%_62%]"
               />
             </div>
           </Reveal>

@@ -24,6 +24,7 @@ import { RichText } from "@/components/rich-text";
 import { EstimateForm } from "@/components/estimate-form";
 import { Reveal } from "@/components/reveal";
 import { ServiceVisual } from "@/components/service-visual";
+import { PhotoImg } from "@/components/photo-img";
 import { ServiceAreas } from "@/components/service-areas";
 import { ReviewsGrid } from "@/components/reviews-section";
 import { ContactRow } from "@/components/contact-row";
@@ -118,9 +119,9 @@ const perks = [
 
 const homeGallery = [
   { photo: photos.loadedTrailerSunset, position: "object-center" },
-  { photo: photos.brandedTrailerStreet, position: "object-center" },
-  { photo: photos.yardDebrisTrailer, position: "object-center" },
-  { photo: photos.salonChairsPickup, position: "object-[50%_70%]" },
+  { photo: photos.appliancesTrailer, position: "object-[50%_62%]" },
+  { photo: photos.mixedYardWaste, position: "object-[50%_62%]" },
+  { photo: photos.salonChairsPickup, position: "object-[50%_62%]" },
 ];
 
 function Index() {
@@ -145,11 +146,12 @@ function Hero() {
   const hero = heroPhoto;
   return (
     <section className="relative isolate overflow-hidden bg-primary lg:flex lg:min-h-[calc(100svh-81px)] lg:items-center">
-      {/* background image with overlay. The source photo is small (558px), so it
-          sits under a strong dark overlay rather than being shown at full size. */}
+      {/* background image with overlay (full-resolution 1448px photo under a dark overlay). */}
       <div className="absolute inset-x-0 top-0 -z-10 h-[860px] lg:inset-0 lg:h-auto">
         <img
           src={hero.src}
+          srcSet={hero.srcSet}
+          sizes="(min-width: 1024px) 100vw, 580px"
           alt={hero.alt}
           width={hero.width}
           height={hero.height}
@@ -371,8 +373,8 @@ function GallerySection() {
             Our Hauling Equipment &amp; Loads
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Photos from our own trucks and trailers, including furniture and cabinet loads, yard
-            debris, and trips to the disposal facility around Sarasota.
+            Photos from our own trucks and trailers, including furniture and cabinet loads,
+            appliances, and yard debris around Sarasota.
           </p>
         </Reveal>
 
@@ -380,13 +382,9 @@ function GallerySection() {
           {homeGallery.map((g, i) => (
             <Reveal key={g.photo.src} delay={i * 70}>
               <figure className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-primary shadow-[0_10px_40px_-24px_rgba(0,0,0,0.3)]">
-                <img
-                  src={g.photo.src}
-                  alt={g.photo.alt}
-                  width={g.photo.width}
-                  height={g.photo.height}
-                  loading="lazy"
-                  decoding="async"
+                <PhotoImg
+                  photo={g.photo}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
                   className={["h-full w-full object-cover", g.position].join(" ")}
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-10 text-xs font-semibold text-white sm:text-sm">
@@ -411,20 +409,16 @@ function GallerySection() {
 }
 
 function WhyChooseUs() {
-  const img = photos.brandedTrailerStreet;
+  const img = photos.palmDebrisTrailer;
   return (
     <section className="bg-primary py-16 text-primary-foreground lg:py-24">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-4 lg:grid-cols-12 lg:gap-14 lg:px-8">
         <Reveal className="lg:col-span-4">
           <div className="relative mx-auto max-w-sm overflow-hidden rounded-3xl border border-primary-foreground/15 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)]">
-            <img
-              src={img.src}
-              alt={img.alt}
-              width={img.width}
-              height={img.height}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/5] w-full object-cover object-center"
+            <PhotoImg
+              photo={img}
+              sizes="(min-width: 1024px) 33vw, 384px"
+              className="aspect-[4/5] w-full object-cover object-[30%_50%]"
             />
           </div>
         </Reveal>
@@ -545,16 +539,7 @@ function FinalCTA() {
   return (
     <section className="relative isolate overflow-hidden bg-primary py-16 text-primary-foreground lg:py-20">
       <div className="absolute inset-0 -z-10 opacity-30">
-        <img
-          src={img.src}
-          alt=""
-          aria-hidden
-          width={img.width}
-          height={img.height}
-          className="h-full w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
+        <PhotoImg photo={img} decorative sizes="100vw" className="h-full w-full object-cover" />
       </div>
       <div className="absolute inset-0 -z-10 bg-primary/80" />
       <div className="mx-auto max-w-3xl px-4 text-center lg:px-8">

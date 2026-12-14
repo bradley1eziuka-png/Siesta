@@ -6,13 +6,18 @@ import { brand } from "@/lib/images";
 export function Logo({
   className = "h-11",
   priority = false,
+  sizes = "(min-width: 1024px) 152px, (min-width: 640px) 131px, 121px",
 }: {
   className?: string;
   priority?: boolean;
+  /** Rendered width hint for srcset selection (defaults to the header sizes). */
+  sizes?: string;
 }) {
   return (
     <img
       src={brand.logo.src}
+      srcSet={brand.logo.srcSet}
+      sizes={sizes}
       alt={brand.logo.alt}
       width={brand.logo.width}
       height={brand.logo.height}

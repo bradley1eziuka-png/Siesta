@@ -16,7 +16,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-4">
             <Link to="/" className="inline-flex" aria-label={`${business.name} home`}>
-              <Logo className="h-16" />
+              <Logo className="h-16" sizes="175px" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-primary-foreground/70">
               {business.name} is a locally owned and operated junk removal company providing

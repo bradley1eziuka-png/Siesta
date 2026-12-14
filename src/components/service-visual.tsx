@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { servicePhotos } from "@/lib/images";
+import { PhotoImg } from "@/components/photo-img";
 import type { ServiceSlug } from "@/lib/service-slugs";
 
 const serviceIcons: Record<ServiceSlug, LucideIcon> = {
@@ -46,13 +47,10 @@ export function ServiceVisual({
   const entry = servicePhotos[slug];
   if (entry) {
     return (
-      <img
-        src={entry.photo.src}
-        alt={entry.photo.alt}
-        width={entry.photo.width}
-        height={entry.photo.height}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
+      <PhotoImg
+        photo={entry.photo}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        eager={eager}
         className={[
           "h-full w-full object-cover",
           entry.position,
