@@ -18,7 +18,6 @@ import { business } from "@/lib/business";
 import { services } from "@/lib/services";
 import { photos, heroPhoto } from "@/lib/images";
 import { faqs } from "@/lib/faqs";
-import { hasReviews } from "@/lib/reviews";
 import { seo, jsonLdScript, webSiteJsonLd, HOME_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
 import { RichText } from "@/components/rich-text";
 import { EstimateForm } from "@/components/estimate-form";
@@ -26,7 +25,7 @@ import { Reveal } from "@/components/reveal";
 import { ServiceVisual } from "@/components/service-visual";
 import { PhotoImg } from "@/components/photo-img";
 import { ServiceAreas } from "@/components/service-areas";
-import { ReviewsGrid } from "@/components/reviews-section";
+import { GoogleReviewsSection, HeroRatingBadge } from "@/components/reviews-section";
 import { ContactRow } from "@/components/contact-row";
 
 export const Route = createFileRoute("/")({
@@ -133,8 +132,8 @@ function Index() {
       <HowItWorks />
       <GallerySection />
       <WhyChooseUs />
+      <GoogleReviewsSection />
       <ServiceAreas tone="muted" />
-      {hasReviews && <ReviewsSection />}
       <FAQSection />
       <FinalCTA />
       <ContactSection />
@@ -174,6 +173,11 @@ function Hero() {
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
               <MapPin className="h-3.5 w-3.5 shrink-0" /> Sarasota, FL &amp; Surrounding Communities
             </span>
+          </Reveal>
+          <Reveal delay={40}>
+            <div className="mt-4">
+              <HeroRatingBadge />
+            </div>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-5 font-display text-[2.1rem] font-extrabold leading-[1.08] tracking-tight text-primary-foreground sm:text-5xl lg:text-[3.2rem]">
@@ -465,35 +469,6 @@ function WhyChooseUs() {
               <Handshake className="h-4 w-4 text-accent" strokeWidth={2.4} /> Meet the Owner
             </Link>
           </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-// Only rendered when verified reviews exist (see src/lib/reviews.ts).
-function ReviewsSection() {
-  return (
-    <section className="bg-background py-16 lg:py-24">
-      <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-ink">
-            Customer Reviews
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            What Our Customers Say
-          </h2>
-        </Reveal>
-        <div className="mt-12">
-          <ReviewsGrid />
-        </div>
-        <Reveal className="mt-8 text-center">
-          <Link
-            to="/reviews"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:underline"
-          >
-            See all reviews <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.4} />
-          </Link>
         </Reveal>
       </div>
     </section>

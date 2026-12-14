@@ -1,6 +1,6 @@
 import { createFileRoute, redirect, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { hasReviews } from "@/lib/reviews";
+import { reviewsPageEnabled as hasReviews } from "@/lib/reviews";
 import { seo } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
 import { ReviewsGrid } from "@/components/reviews-section";

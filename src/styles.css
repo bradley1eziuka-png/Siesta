@@ -154,3 +154,11 @@
     transform: translateY(-1px);
   }
 }
+
+/* Hide the native scrollbar on swipe carousels (content stays scrollable). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

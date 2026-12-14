@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { launch } from "@/lib/business";
 import { services } from "@/lib/services";
 import { areaPages } from "@/lib/service-areas";
-import { hasReviews } from "@/lib/reviews";
+import { reviewsPageEnabled as hasReviews } from "@/lib/reviews";
 
 /**
  * Sitemap lists ONLY canonical, indexable, 200-status URLs:

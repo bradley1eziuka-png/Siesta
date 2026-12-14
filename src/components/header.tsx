@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { business } from "@/lib/business";
 import { services } from "@/lib/services";
-import { hasReviews } from "@/lib/reviews";
+import { reviewsPageEnabled as hasReviews } from "@/lib/reviews";
 import { Logo } from "@/components/logo";
 
 const navItems = [

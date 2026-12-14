@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Phone, Mail, Clock, MapPin } from "lucide-react";
 import { business, serviceAreas } from "@/lib/business";
 import { services } from "@/lib/services";
-import { hasReviews } from "@/lib/reviews";
+import { reviewsPageEnabled as hasReviews } from "@/lib/reviews";
 import { Logo } from "@/components/logo";
 
 const linkClass = "text-sm text-primary-foreground/80 transition-colors hover:text-accent";
