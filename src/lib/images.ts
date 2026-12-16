@@ -88,6 +88,29 @@ export const photos = {
     "Trailer hauling damaged metal panels and building debris beside a shed",
     "Metal and building debris hauling",
   ),
+  // Illustrative (AI-generated) images: shown only as service visuals, labeled
+  // "Illustrative image", and never used in the project gallery.
+  garageIllustration: photo(
+    "garage-cleanout-illustration",
+    1536,
+    1024,
+    "Illustrative image of a cluttered two-car garage with a recliner, boxes, a mattress and furniture waiting to be cleared out",
+    "Garage cleanout (illustrative image)",
+  ),
+  hoardingIllustration: photo(
+    "hoarding-cleanout-illustration",
+    1536,
+    1024,
+    "Illustrative image of a living room filled with boxes, furniture and belongings that need to be sorted and cleared",
+    "Hoarding and heavy-clutter cleanout (illustrative image)",
+  ),
+  landscapingIllustration: photo(
+    "residential-landscaping-illustration",
+    1536,
+    1024,
+    "Illustrative image of a landscaped Florida front yard with palms, mulch beds, white rock edging and green sod",
+    "Residential landscaping (illustrative image)",
+  ),
   drywallDebris: photo(
     "drywall-cardboard-debris-disposal-facility",
     1042,
@@ -122,9 +145,12 @@ export const brand = {
 };
 
 // Service cards use an authentic photo where one genuinely represents the
-// service. Services without an authentic photo render an icon panel instead
-// (see components/service-visual.tsx) — never stock or other-brand imagery.
-export const servicePhotos: Partial<Record<ServiceSlug, { photo: Photo; position: string }>> = {
+// service, or a clearly labeled illustrative image (`illustrative: true`).
+// Services with neither render an icon panel (see components/service-visual.tsx)
+// — never stock or other-brand imagery.
+export const servicePhotos: Partial<
+  Record<ServiceSlug, { photo: Photo; position: string; illustrative?: boolean }>
+> = {
   "junk-removal": { photo: photos.loadedTrailerSunset, position: "object-center" },
   "house-property-cleanouts": {
     photo: photos.mixedYardWaste,
@@ -137,4 +163,20 @@ export const servicePhotos: Partial<Record<ServiceSlug, { photo: Photo; position
   "light-demolition": { photo: photos.drywallDebris, position: "object-[50%_62%]" },
   "yard-debris-removal": { photo: photos.palmDebrisTrailer, position: "object-center" },
   "scrap-metal-hauling": { photo: photos.metalPanelsTrailer, position: "object-[50%_60%]" },
+  // Illustrative (AI-generated) visuals — flagged so the UI shows an "Illustrative image" label.
+  "garage-cleanouts": {
+    photo: photos.garageIllustration,
+    position: "object-[50%_55%]",
+    illustrative: true,
+  },
+  "hoarding-cleanouts": {
+    photo: photos.hoardingIllustration,
+    position: "object-[30%_50%]",
+    illustrative: true,
+  },
+  "landscaping-services": {
+    photo: photos.landscapingIllustration,
+    position: "object-[45%_50%]",
+    illustrative: true,
+  },
 };

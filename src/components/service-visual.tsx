@@ -27,8 +27,8 @@ const serviceIcons: Record<ServiceSlug, LucideIcon> = {
 };
 
 /**
- * Photo (authentic Siesta Key Junkers image) when one genuinely represents the
- * service; otherwise a branded icon panel. Never stock or other-brand imagery.
+ * Photo (authentic Siesta Key Junkers image, or a labeled illustrative image)
+ * when one represents the service; otherwise a branded icon panel. Never stock or other-brand imagery.
  * Fills its parent — the parent supplies the aspect ratio.
  */
 export function ServiceVisual({
@@ -47,17 +47,24 @@ export function ServiceVisual({
   const entry = servicePhotos[slug];
   if (entry) {
     return (
-      <PhotoImg
-        photo={entry.photo}
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        eager={eager}
-        className={[
-          "h-full w-full object-cover",
-          entry.position,
-          hoverZoom ? "transition-transform duration-700 group-hover:scale-105" : "",
-          imgClassName,
-        ].join(" ")}
-      />
+      <div className="relative h-full w-full overflow-hidden">
+        <PhotoImg
+          photo={entry.photo}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          eager={eager}
+          className={[
+            "h-full w-full object-cover",
+            entry.position,
+            hoverZoom ? "transition-transform duration-700 group-hover:scale-105" : "",
+            imgClassName,
+          ].join(" ")}
+        />
+        {entry.illustrative && (
+          <span className="pointer-events-none absolute bottom-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white/90 backdrop-blur-sm">
+            Illustrative image
+          </span>
+        )}
+      </div>
     );
   }
   const Icon = serviceIcons[slug];
